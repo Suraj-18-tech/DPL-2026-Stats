@@ -27,19 +27,26 @@ export default function Home() {
       </header>
 
       <main className="flex-grow">
-        <section className="container mx-auto px-4 sm:px-6 lg:px-8 text-center py-20 md:py-32">
-          <h1 className="text-4xl md:text-6xl font-bold font-headline tracking-tight mb-4">
-            Streamline Your Material Management
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-            NovaTech provides a comprehensive suite of tools to track material inflow, outflow, and stock levels with intelligent, AI-powered insights.
-          </p>
-          <Button size="lg" asChild>
-            <Link href="/dashboard">
-              Go to Dashboard
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
+        <section 
+          className="relative text-center py-20 md:py-32 bg-cover bg-center" 
+          style={{ backgroundImage: "url('https://placehold.co/1920x1080.png')" }}
+          data-ai-hint="technology abstract"
+        >
+          <div className="absolute inset-0 bg-black/50" />
+          <div className="relative container mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 className="text-4xl md:text-6xl font-bold font-headline tracking-tight mb-4 text-white">
+              Streamline Your Material Management
+            </h1>
+            <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-8">
+              NovaTech provides a comprehensive suite of tools to track material inflow, outflow, and stock levels with intelligent, AI-powered insights.
+            </p>
+            <Button size="lg" asChild>
+              <Link href="/dashboard">
+                Go to Dashboard
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+          </div>
         </section>
 
         <section className="bg-secondary/50 py-20 md:py-24">
