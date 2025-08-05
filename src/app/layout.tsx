@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'MaterialFlow',
-  description: 'Efficiently manage your material stock.',
+  title: 'NovaTech',
+  description: 'Powering the future with innovative technology.',
 };
 
 export default function RootLayout({

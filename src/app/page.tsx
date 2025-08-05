@@ -10,7 +10,7 @@ export default function Home() {
       <header className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
           <Logo className="h-8 w-8 text-primary" />
-          <span className="text-xl font-bold font-headline">MaterialFlow</span>
+          <span className="text-xl font-bold font-headline">NovaTech</span>
         </Link>
         <div className="flex items-center gap-2">
           <Button asChild variant="ghost">
@@ -32,7 +32,7 @@ export default function Home() {
             Streamline Your Material Management
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-            MaterialFlow provides a comprehensive suite of tools to track material inflow, outflow, and stock levels with intelligent, AI-powered insights.
+            NovaTech provides a comprehensive suite of tools to track material inflow, outflow, and stock levels with intelligent, AI-powered insights.
           </p>
           <Button size="lg" asChild>
             <Link href="/dashboard">
@@ -89,7 +89,7 @@ export default function Home() {
 
       <footer className="bg-background border-t">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} MaterialFlow. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} NovaTech. All rights reserved.</p>
         </div>
       </footer>
     </div>

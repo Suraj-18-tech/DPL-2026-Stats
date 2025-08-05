@@ -52,8 +52,8 @@ export default function SignUpPage() {
     // Simulate API call for sign up
     setTimeout(() => {
       toast({
-        title: "Account Created!",
-        description: "Redirecting to your dashboard...",
+        title: "🚀 Welcome Aboard!",
+        description: "Your NovaTech journey begins now. Redirecting...",
       });
       router.push("/dashboard");
     }, 1000);

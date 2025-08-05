@@ -52,7 +52,7 @@ export default function LoginPage() {
     // Simulate API call
     setTimeout(() => {
       if (
-        values.email === "admin@materialflow.com" &&
+        values.email === "admin@novatech.com" &&
         values.password === "password"
       ) {
         toast({
@@ -82,7 +82,7 @@ export default function LoginPage() {
           <CardDescription>
             Enter your credentials to access the admin dashboard.
             <br />
-            (Hint: admin@materialflow.com / password)
+            (Hint: admin@novatech.com / password)
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -95,7 +95,7 @@ export default function LoginPage() {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="admin@materialflow.com" {...field} />
+                      <Input placeholder="admin@novatech.com" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

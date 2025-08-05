@@ -61,7 +61,7 @@ export function DashboardSidebar() {
       <SidebarHeader>
         <Link href="/dashboard" className="flex items-center gap-2">
           <Logo className="h-8 w-8 text-primary" />
-          <span className="text-xl font-bold font-headline">MaterialFlow</span>
+          <span className="text-xl font-bold font-headline">NovaTech</span>
         </Link>
       </SidebarHeader>
       <SidebarContent>
@@ -95,7 +95,7 @@ export function DashboardSidebar() {
                 <div className="text-left group-data-[collapsible=icon]:hidden">
                   <p className="font-medium text-sm">Admin User</p>
                   <p className="text-xs text-muted-foreground">
-                    admin@materialflow.com
+                    admin@novatech.com
                   </p>
                 </div>
                 <ChevronDown className="h-4 w-4 ml-auto group-data-[collapsible=icon]:hidden"/>
