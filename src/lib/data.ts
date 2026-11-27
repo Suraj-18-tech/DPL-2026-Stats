@@ -1,5 +1,6 @@
 
 import { Team, Player } from './types';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 export const teams: Team[] = [
   { id: 'alpha', name: 'Team Alpha', logo: '🦁', color: '#f97316', gradient: 'from-orange-500 to-red-600', matchesPlayed: 10, totalRuns: 1540, totalWickets: 65 },
@@ -15,13 +16,12 @@ const generatePlayers = (): Player[] => {
   teams.forEach((team) => {
     for (let i = 1; i <= 13; i++) {
       const isBatsman = i <= 6;
-      const isAllRounder = i > 6 && i <= 9;
       
       allPlayers.push({
         id: `${team.id}-p${i}`,
         name: `${team.name} Player ${i}`,
         teamId: team.id,
-        image: `https://picsum.photos/seed/${team.id}${i}/200/200`,
+        image: placeholderImages.playerPlaceholder.url,
         matches: 10,
         // Batting
         runs: isBatsman ? Math.floor(Math.random() * 400) + 200 : Math.floor(Math.random() * 150),

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -8,6 +9,7 @@ import { Trophy, Users, TrendingUp, Shield, Download, Star, Target, FileSpreadsh
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import * as XLSX from 'xlsx';
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 export default function LandingPage() {
   const [isExporting, setIsExporting] = useState(false);
@@ -65,9 +67,10 @@ export default function LandingPage() {
       <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
-            src="https://picsum.photos/seed/cricket/1920/1080" 
+            src={placeholderImages.stadiumHero.url} 
             alt="Cricket Stadium" 
             className="w-full h-full object-cover opacity-30"
+            data-ai-hint={placeholderImages.stadiumHero.hint}
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black"></div>
         </div>
@@ -162,7 +165,7 @@ export default function LandingPage() {
                     <div key={player.id} className="p-4 grid grid-cols-12 gap-2 items-center hover:bg-white/5 transition-colors">
                       <div className={`col-span-1 font-black ${idx < 3 ? 'text-primary' : 'text-white/40'}`}>{idx + 1}</div>
                       <div className="col-span-6 flex items-center gap-3">
-                        <img src={player.image} className="w-8 h-8 rounded-full border border-white/10" alt="" />
+                        <img src={player.image} className="w-8 h-8 rounded-full border border-white/10 object-cover" alt="" />
                         <div className="truncate">
                           <p className="font-bold text-sm truncate">{player.name}</p>
                           <p className="text-[10px] text-white/40 font-bold">{teams.find(t => t.id === player.teamId)?.name}</p>
@@ -194,7 +197,7 @@ export default function LandingPage() {
                     <div key={player.id} className="p-4 grid grid-cols-12 gap-2 items-center hover:bg-white/5 transition-colors">
                       <div className={`col-span-1 font-black ${idx < 3 ? 'text-primary' : 'text-white/40'}`}>{idx + 1}</div>
                       <div className="col-span-6 flex items-center gap-3">
-                        <img src={player.image} className="w-8 h-8 rounded-full border border-white/10" alt="" />
+                        <img src={player.image} className="w-8 h-8 rounded-full border border-white/10 object-cover" alt="" />
                         <div className="truncate">
                           <p className="font-bold text-sm truncate">{player.name}</p>
                           <p className="text-[10px] text-white/40 font-bold">{teams.find(t => t.id === player.teamId)?.name}</p>

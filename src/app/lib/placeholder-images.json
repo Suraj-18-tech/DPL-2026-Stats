@@ -1,0 +1,11 @@
+
+{
+  "playerPlaceholder": {
+    "url": "https://picsum.photos/seed/123/400/400",
+    "hint": "user silhouette"
+  },
+  "stadiumHero": {
+    "url": "https://picsum.photos/seed/cricket/1920/1080",
+    "hint": "cricket stadium"
+  }
+}
