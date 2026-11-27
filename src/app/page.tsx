@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -63,7 +64,7 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-black text-white">
       {/* Hero Section */}
-      <section className="relative min-h-[70vh] flex items-start justify-center overflow-hidden pt-32">
+      <section className="relative min-h-[60vh] flex items-start justify-center overflow-hidden pt-16">
         <div className="absolute inset-0 z-0">
           <img 
             src={placeholderImages.stadiumHero.url} 
@@ -81,10 +82,10 @@ export default function LandingPage() {
             transition={{ duration: 0.8 }}
           >
             <h1 className="flex flex-col items-center gap-2 font-black font-headline mb-8 tracking-tighter italic uppercase">
-              <span className="text-3xl md:text-5xl text-white/90">NOVATECH</span>
+              <span className="text-xl md:text-3xl text-white/70 tracking-widest font-bold">NOVATECH</span>
               <span className="text-6xl md:text-9xl text-primary orange-glow leading-none">CRICKET PRO</span>
             </h1>
-            <p className="text-xl md:text-2xl text-white/80 max-w-3xl mx-auto mb-12 font-medium">
+            <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-12 font-medium">
               Advanced tournament management and high-performance statistics engine for professional cricket leagues.
             </p>
           </motion.div>
@@ -92,8 +93,8 @@ export default function LandingPage() {
       </section>
 
       {/* Teams Grid */}
-      <section id="teams" className="container mx-auto px-4 py-24 border-t border-white/5">
-        <div className="flex flex-col md:flex-row items-center justify-between mb-16 gap-4">
+      <section id="teams" className="container mx-auto px-4 py-16 border-t border-white/5">
+        <div className="flex flex-col md:flex-row items-center justify-between mb-12 gap-4">
           <div>
             <h2 className="text-4xl font-black font-headline italic tracking-tighter">LEAGUE TEAMS</h2>
             <div className="w-32 h-2 bg-primary mt-2"></div>
@@ -120,7 +121,7 @@ export default function LandingPage() {
                       <div className="text-5xl mb-4 group-hover:scale-110 transition-transform">{team.logo}</div>
                       <h3 className="text-3xl font-black font-headline mb-6 group-hover:text-black transition-colors">{team.name.toUpperCase()}</h3>
                       <div className="bg-black/40 p-4 rounded border border-white/5 group-hover:border-black/20 text-center">
-                        <p className="text-[10px] text-white/40 uppercase font-bold group-hover:text-black/60 mb-1">Final Status</p>
+                        <p className="text-[10px] text-white/40 uppercase font-black group-hover:text-black/60 mb-1">Final Status</p>
                         <p className="text-xl font-black group-hover:text-black uppercase tracking-tighter">{team.rank}</p>
                       </div>
                     </div>
@@ -162,7 +163,7 @@ export default function LandingPage() {
                         <div className="col-span-6 flex items-center gap-3">
                           <img 
                             src={player.image} 
-                            className="w-8 h-8 rounded-full border border-white/10 object-cover" 
+                            className="w-8 h-8 rounded-full border border-white/10 object-cover bg-black" 
                             alt={player.name} 
                             data-ai-hint={placeholderImages.playerPlaceholder.hint}
                           />
@@ -201,7 +202,7 @@ export default function LandingPage() {
                         <div className="col-span-6 flex items-center gap-3">
                           <img 
                             src={player.image} 
-                            className="w-8 h-8 rounded-full border border-white/10 object-cover" 
+                            className="w-8 h-8 rounded-full border border-white/10 object-cover bg-black" 
                             alt={player.name} 
                             data-ai-hint={placeholderImages.playerPlaceholder.hint}
                           />
@@ -266,7 +267,7 @@ export default function LandingPage() {
         </Card>
       </section>
 
-      <footer className="py-12 border-t border-white/10 text-center text-white/40 text-sm">
+      <footer className="py-12 border-t border-white/10 text-center text-white/40 text-sm font-black tracking-widest uppercase">
         <p>&copy; 2024 NOVATECH PRO CRICKET LEAGUE. ALL RIGHTS RESERVED.</p>
       </footer>
     </div>
