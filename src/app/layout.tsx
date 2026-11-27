@@ -1,7 +1,7 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
-import { Chatbot } from '@/components/chatbot/Chatbot';
 
 export const metadata: Metadata = {
   title: 'NovaTech CricketPro',
@@ -24,7 +24,6 @@ export default function RootLayout({
       <body className="font-body antialiased bg-black text-white">
         {children}
         <Toaster />
-        <Chatbot />
       </body>
     </html>
   );

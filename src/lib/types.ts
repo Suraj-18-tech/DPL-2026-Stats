@@ -25,6 +25,7 @@ export type Player = {
   fours: number;
   sixes: number;
   ducks: number;
+  thirties: number;
   fifties: number;
   hundreds: number;
   // Bowling Stats

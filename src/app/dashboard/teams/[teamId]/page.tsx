@@ -8,6 +8,7 @@ import { Trophy, Target, TrendingUp, Users } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import placeholderImages from '@/app/lib/placeholder-images.json';
+import Link from 'next/link';
 
 export default function TeamDashboard() {
   const params = useParams();
@@ -15,10 +16,10 @@ export default function TeamDashboard() {
   const team = teams.find(t => t.id === teamId);
   const teamPlayers = players.filter(p => p.teamId === teamId);
 
-  if (!team) return <div>Team not found</div>;
+  if (!team) return <div className="text-center py-20 text-2xl">Team not found</div>;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 max-w-7xl mx-auto px-4 py-8">
       {/* Team Header */}
       <motion.div 
         initial={{ opacity: 0, y: -20 }}
@@ -97,24 +98,28 @@ export default function TeamDashboard() {
               transition={{ delay: i * 0.05 }}
               whileHover={{ y: -5 }}
             >
-              <Card className="glass-card border-none overflow-hidden group">
-                <img 
-                  src={player.image} 
-                  className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" 
-                  alt={player.name} 
-                  data-ai-hint={placeholderImages.playerPlaceholder.hint}
-                />
-                <CardContent className="p-4 relative">
-                  <div className={`absolute -top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-primary`}>
-                    #{i + 1}
+              <Link href={`/dashboard/players/${player.id}`}>
+                <Card className="glass-card border-none overflow-hidden group">
+                  <div className="aspect-square overflow-hidden bg-white/5">
+                    <img 
+                      src={player.image} 
+                      className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" 
+                      alt={player.name} 
+                      data-ai-hint={placeholderImages.playerPlaceholder.hint}
+                    />
                   </div>
-                  <h3 className="font-bold text-lg mb-1">{player.name}</h3>
-                  <div className="flex justify-between items-center text-sm">
-                    <span className="text-muted-foreground">Runs: <span className="text-white font-bold">{player.runs}</span></span>
-                    <span className="text-muted-foreground">Wkts: <span className="text-white font-bold">{player.wickets}</span></span>
-                  </div>
-                </CardContent>
-              </Card>
+                  <CardContent className="p-4 relative bg-black/40">
+                    <div className="absolute -top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-primary text-black">
+                      #{i + 1}
+                    </div>
+                    <h3 className="font-bold text-lg mb-1 group-hover:text-primary transition-colors">{player.name}</h3>
+                    <div className="flex justify-between items-center text-sm">
+                      <span className="text-muted-foreground">Runs: <span className="text-white font-bold">{player.runs}</span></span>
+                      <span className="text-muted-foreground">Wkts: <span className="text-white font-bold">{player.wickets}</span></span>
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
             </motion.div>
           ))}
         </div>

@@ -32,6 +32,7 @@ const generatePlayers = (): Player[] => {
         fours: Math.floor(Math.random() * 40),
         sixes: Math.floor(Math.random() * 20),
         ducks: Math.floor(Math.random() * 2),
+        thirties: Math.floor(Math.random() * 5),
         fifties: Math.floor(Math.random() * 4),
         hundreds: Math.random() > 0.9 ? 1 : 0,
         // Bowling
