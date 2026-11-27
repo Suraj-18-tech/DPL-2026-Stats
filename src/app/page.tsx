@@ -5,8 +5,8 @@ import { useState } from 'react';
 import { teams, players, calculateStats } from '@/lib/data';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Trophy, Users, TrendingUp, Shield, Download, Star, Target, FileSpreadsheet, Loader2 } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Download, Star, Target, FileSpreadsheet, Loader2 } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import * as XLSX from 'xlsx';
 import placeholderImages from '@/app/lib/placeholder-images.json';
@@ -119,14 +119,16 @@ export default function LandingPage() {
                     <div className="relative z-10">
                       <div className="text-5xl mb-4 group-hover:scale-110 transition-transform">{team.logo}</div>
                       <h3 className="text-3xl font-black font-headline mb-6 group-hover:text-black transition-colors">{team.name.toUpperCase()}</h3>
-                      <div className="grid grid-cols-2 gap-3">
-                        <div className="bg-black/40 p-3 rounded border border-white/5 group-hover:border-black/20">
-                          <p className="text-[10px] text-white/40 uppercase font-bold group-hover:text-black/60">Squad</p>
-                          <p className="text-lg font-black group-hover:text-black">13 Players</p>
-                        </div>
-                        <div className="bg-black/40 p-3 rounded border border-white/5 group-hover:border-black/20">
-                          <p className="text-[10px] text-white/40 uppercase font-bold group-hover:text-black/60">Status</p>
-                          <p className="text-lg font-black group-hover:text-black">{team.rank}</p>
+                      <div className="space-y-3">
+                        <div className="bg-black/40 p-4 rounded border border-white/5 group-hover:border-black/20 flex justify-between items-center">
+                          <div>
+                            <p className="text-[10px] text-white/40 uppercase font-bold group-hover:text-black/60">Matches Played</p>
+                            <p className="text-lg font-black group-hover:text-black">{team.matchesPlayed}</p>
+                          </div>
+                          <div className="text-right">
+                            <p className="text-[10px] text-white/40 uppercase font-bold group-hover:text-black/60">Final Status</p>
+                            <p className="text-lg font-black group-hover:text-black">{team.rank}</p>
+                          </div>
                         </div>
                       </div>
                     </div>
