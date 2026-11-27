@@ -3,12 +3,12 @@ import { Team, Player } from './types';
 import placeholderImages from '@/app/lib/placeholder-images.json';
 
 export const teams: Team[] = [
-  { id: 'alpha', name: 'Team Alpha', logo: '🦁', color: '#f97316', gradient: 'from-orange-500 to-red-600', matchesPlayed: 10, totalRuns: 1540, totalWickets: 65 },
-  { id: 'bravo', name: 'Team Bravo', logo: '🦅', color: '#3b82f6', gradient: 'from-blue-500 to-cyan-600', matchesPlayed: 10, totalRuns: 1420, totalWickets: 58 },
-  { id: 'charlie', name: 'Team Charlie', logo: '🐯', color: '#7c3aed', gradient: 'from-purple-500 to-indigo-600', matchesPlayed: 10, totalRuns: 1610, totalWickets: 72 },
-  { id: 'delta', name: 'Team Delta', logo: '🐺', color: '#22c55e', gradient: 'from-green-500 to-emerald-600', matchesPlayed: 10, totalRuns: 1380, totalWickets: 55 },
-  { id: 'echo', name: 'Team Echo', logo: '🐉', color: '#ef4444', gradient: 'from-red-500 to-rose-600', matchesPlayed: 10, totalRuns: 1490, totalWickets: 60 },
-  { id: 'foxtrot', name: 'Team Foxtrot', logo: '🦊', color: '#eab308', gradient: 'from-yellow-500 to-orange-600', matchesPlayed: 10, totalRuns: 1560, totalWickets: 68 },
+  { id: 'alpha', name: 'Team Alpha', logo: '🦁', color: '#f97316', gradient: 'from-orange-500 to-red-600', matchesPlayed: 10, totalRuns: 1540, totalWickets: 65, rank: 'Champion' },
+  { id: 'bravo', name: 'Team Bravo', logo: '🦅', color: '#3b82f6', gradient: 'from-blue-500 to-cyan-600', matchesPlayed: 10, totalRuns: 1420, totalWickets: 58, rank: 'Runner Up' },
+  { id: 'charlie', name: 'Team Charlie', logo: '🐯', color: '#7c3aed', gradient: 'from-purple-500 to-indigo-600', matchesPlayed: 10, totalRuns: 1610, totalWickets: 72, rank: '3rd Place' },
+  { id: 'delta', name: 'Team Delta', logo: '🐺', color: '#22c55e', gradient: 'from-green-500 to-emerald-600', matchesPlayed: 10, totalRuns: 1380, totalWickets: 55, rank: '4th Place' },
+  { id: 'echo', name: 'Team Echo', logo: '🐉', color: '#ef4444', gradient: 'from-red-500 to-rose-600', matchesPlayed: 10, totalRuns: 1490, totalWickets: 60, rank: '5th Place' },
+  { id: 'foxtrot', name: 'Team Foxtrot', logo: '🦊', color: '#eab308', gradient: 'from-yellow-500 to-orange-600', matchesPlayed: 10, totalRuns: 1560, totalWickets: 68, rank: '6th Place' },
 ];
 
 const generatePlayers = (): Player[] => {

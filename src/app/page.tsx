@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -124,8 +125,8 @@ export default function LandingPage() {
                           <p className="text-lg font-black group-hover:text-black">13 Players</p>
                         </div>
                         <div className="bg-black/40 p-3 rounded border border-white/5 group-hover:border-black/20">
-                          <p className="text-[10px] text-white/40 uppercase font-bold group-hover:text-black/60">Runs</p>
-                          <p className="text-lg font-black group-hover:text-black">{team.totalRuns}</p>
+                          <p className="text-[10px] text-white/40 uppercase font-bold group-hover:text-black/60">Status</p>
+                          <p className="text-lg font-black group-hover:text-black">{team.rank}</p>
                         </div>
                       </div>
                     </div>
