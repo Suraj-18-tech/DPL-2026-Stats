@@ -63,7 +63,7 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-black text-white">
       {/* Hero Section */}
-      <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[70vh] flex items-start justify-center overflow-hidden pt-32">
         <div className="absolute inset-0 z-0">
           <img 
             src={placeholderImages.stadiumHero.url} 
@@ -80,8 +80,9 @@ export default function LandingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="text-6xl md:text-8xl font-black font-headline mb-6 tracking-tighter italic">
-              NOVATECH <span className="text-primary orange-glow">CRICKET PRO</span>
+            <h1 className="flex flex-col items-center gap-2 font-black font-headline mb-8 tracking-tighter italic uppercase">
+              <span className="text-3xl md:text-5xl text-white/90">NOVATECH</span>
+              <span className="text-6xl md:text-9xl text-primary orange-glow leading-none">CRICKET PRO</span>
             </h1>
             <p className="text-xl md:text-2xl text-white/80 max-w-3xl mx-auto mb-12 font-medium">
               Advanced tournament management and high-performance statistics engine for professional cricket leagues.
