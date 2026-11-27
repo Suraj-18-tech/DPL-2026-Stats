@@ -1,23 +1,44 @@
-export type Material = {
+
+export type Team = {
   id: string;
   name: string;
-  stock: number;
-  threshold: number;
-  unit: string;
+  logo: string;
+  color: string;
+  gradient: string;
+  matchesPlayed: number;
+  totalRuns: number;
+  totalWickets: number;
 };
 
-export type Transaction = {
+export type Player = {
   id: string;
-  materialName: string;
-  type: 'inflow' | 'outflow';
-  quantity: number;
-  date: string;
+  name: string;
+  teamId: string;
+  image: string;
+  matches: number;
+  // Batting Stats
+  runs: number;
+  highestScore: number;
+  ballsFaced: number;
+  battingInnings: number;
+  dismissals: number;
+  fours: number;
+  sixes: number;
+  ducks: number;
+  fifties: number;
+  hundreds: number;
+  // Bowling Stats
+  wickets: number;
+  overs: number;
+  runsConceded: number;
+  bestBowling: string;
+  threeWickets: number;
+  fiveWickets: number;
+  dotBalls: number;
 };
 
-export type Invoice = {
-  id: string;
-  vendor: string;
-  date: string;
-  amount: number;
-  status: 'Paid' | 'Pending' | 'Overdue';
+export type CricketStats = {
+  battingAverage: number;
+  strikeRate: number;
+  economy: number;
 };
