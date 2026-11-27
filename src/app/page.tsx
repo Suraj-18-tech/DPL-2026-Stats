@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -162,23 +161,25 @@ export default function LandingPage() {
                 </div>
                 <div className="divide-y divide-white/5">
                   {top20Batsmen.map((player, idx) => (
-                    <div key={player.id} className="p-4 grid grid-cols-12 gap-2 items-center hover:bg-white/5 transition-colors">
-                      <div className={`col-span-1 font-black ${idx < 3 ? 'text-primary' : 'text-white/40'}`}>{idx + 1}</div>
-                      <div className="col-span-6 flex items-center gap-3">
-                        <img 
-                          src={player.image} 
-                          className="w-8 h-8 rounded-full border border-white/10 object-cover" 
-                          alt={player.name} 
-                          data-ai-hint={placeholderImages.playerPlaceholder.hint}
-                        />
-                        <div className="truncate">
-                          <p className="font-bold text-sm truncate">{player.name}</p>
-                          <p className="text-[10px] text-white/40 font-bold">{teams.find(t => t.id === player.teamId)?.name}</p>
+                    <Link key={player.id} href={`/dashboard/players/${player.id}`}>
+                      <div className="p-4 grid grid-cols-12 gap-2 items-center hover:bg-white/5 transition-colors cursor-pointer group">
+                        <div className={`col-span-1 font-black ${idx < 3 ? 'text-primary' : 'text-white/40'}`}>{idx + 1}</div>
+                        <div className="col-span-6 flex items-center gap-3">
+                          <img 
+                            src={player.image} 
+                            className="w-8 h-8 rounded-full border border-white/10 object-cover" 
+                            alt={player.name} 
+                            data-ai-hint={placeholderImages.playerPlaceholder.hint}
+                          />
+                          <div className="truncate">
+                            <p className="font-bold text-sm truncate group-hover:text-primary transition-colors">{player.name}</p>
+                            <p className="text-[10px] text-white/40 font-bold">{teams.find(t => t.id === player.teamId)?.name}</p>
+                          </div>
                         </div>
+                        <div className="col-span-3 text-right font-black">{player.runs}</div>
+                        <div className="col-span-2 text-right text-white/60 text-sm">{calculateStats(player).battingAverage}</div>
                       </div>
-                      <div className="col-span-3 text-right font-black">{player.runs}</div>
-                      <div className="col-span-2 text-right text-white/60 text-sm">{calculateStats(player).battingAverage}</div>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -199,23 +200,25 @@ export default function LandingPage() {
                 </div>
                 <div className="divide-y divide-white/5">
                   {top20Bowlers.map((player, idx) => (
-                    <div key={player.id} className="p-4 grid grid-cols-12 gap-2 items-center hover:bg-white/5 transition-colors">
-                      <div className={`col-span-1 font-black ${idx < 3 ? 'text-primary' : 'text-white/40'}`}>{idx + 1}</div>
-                      <div className="col-span-6 flex items-center gap-3">
-                        <img 
-                          src={player.image} 
-                          className="w-8 h-8 rounded-full border border-white/10 object-cover" 
-                          alt={player.name} 
-                          data-ai-hint={placeholderImages.playerPlaceholder.hint}
-                        />
-                        <div className="truncate">
-                          <p className="font-bold text-sm truncate">{player.name}</p>
-                          <p className="text-[10px] text-white/40 font-bold">{teams.find(t => t.id === player.teamId)?.name}</p>
+                    <Link key={player.id} href={`/dashboard/players/${player.id}`}>
+                      <div className="p-4 grid grid-cols-12 gap-2 items-center hover:bg-white/5 transition-colors cursor-pointer group">
+                        <div className={`col-span-1 font-black ${idx < 3 ? 'text-primary' : 'text-white/40'}`}>{idx + 1}</div>
+                        <div className="col-span-6 flex items-center gap-3">
+                          <img 
+                            src={player.image} 
+                            className="w-8 h-8 rounded-full border border-white/10 object-cover" 
+                            alt={player.name} 
+                            data-ai-hint={placeholderImages.playerPlaceholder.hint}
+                          />
+                          <div className="truncate">
+                            <p className="font-bold text-sm truncate group-hover:text-primary transition-colors">{player.name}</p>
+                            <p className="text-[10px] text-white/40 font-bold">{teams.find(t => t.id === player.teamId)?.name}</p>
+                          </div>
                         </div>
+                        <div className="col-span-3 text-right font-black">{player.wickets}</div>
+                        <div className="col-span-2 text-right text-white/60 text-sm">{calculateStats(player).economy}</div>
                       </div>
-                      <div className="col-span-3 text-right font-black">{player.wickets}</div>
-                      <div className="col-span-2 text-right text-white/60 text-sm">{calculateStats(player).economy}</div>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </div>
