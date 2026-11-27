@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -119,17 +118,9 @@ export default function LandingPage() {
                     <div className="relative z-10">
                       <div className="text-5xl mb-4 group-hover:scale-110 transition-transform">{team.logo}</div>
                       <h3 className="text-3xl font-black font-headline mb-6 group-hover:text-black transition-colors">{team.name.toUpperCase()}</h3>
-                      <div className="space-y-3">
-                        <div className="bg-black/40 p-4 rounded border border-white/5 group-hover:border-black/20 flex justify-between items-center">
-                          <div>
-                            <p className="text-[10px] text-white/40 uppercase font-bold group-hover:text-black/60">Matches Played</p>
-                            <p className="text-lg font-black group-hover:text-black">{team.matchesPlayed}</p>
-                          </div>
-                          <div className="text-right">
-                            <p className="text-[10px] text-white/40 uppercase font-bold group-hover:text-black/60">Final Status</p>
-                            <p className="text-lg font-black group-hover:text-black">{team.rank}</p>
-                          </div>
-                        </div>
+                      <div className="bg-black/40 p-4 rounded border border-white/5 group-hover:border-black/20 text-center">
+                        <p className="text-[10px] text-white/40 uppercase font-bold group-hover:text-black/60 mb-1">Final Status</p>
+                        <p className="text-xl font-black group-hover:text-black uppercase tracking-tighter">{team.rank}</p>
                       </div>
                     </div>
                   </CardContent>
