@@ -165,7 +165,12 @@ export default function LandingPage() {
                     <div key={player.id} className="p-4 grid grid-cols-12 gap-2 items-center hover:bg-white/5 transition-colors">
                       <div className={`col-span-1 font-black ${idx < 3 ? 'text-primary' : 'text-white/40'}`}>{idx + 1}</div>
                       <div className="col-span-6 flex items-center gap-3">
-                        <img src={player.image} className="w-8 h-8 rounded-full border border-white/10 object-cover" alt="" />
+                        <img 
+                          src={player.image} 
+                          className="w-8 h-8 rounded-full border border-white/10 object-cover" 
+                          alt={player.name} 
+                          data-ai-hint={placeholderImages.playerPlaceholder.hint}
+                        />
                         <div className="truncate">
                           <p className="font-bold text-sm truncate">{player.name}</p>
                           <p className="text-[10px] text-white/40 font-bold">{teams.find(t => t.id === player.teamId)?.name}</p>
@@ -197,7 +202,12 @@ export default function LandingPage() {
                     <div key={player.id} className="p-4 grid grid-cols-12 gap-2 items-center hover:bg-white/5 transition-colors">
                       <div className={`col-span-1 font-black ${idx < 3 ? 'text-primary' : 'text-white/40'}`}>{idx + 1}</div>
                       <div className="col-span-6 flex items-center gap-3">
-                        <img src={player.image} className="w-8 h-8 rounded-full border border-white/10 object-cover" alt="" />
+                        <img 
+                          src={player.image} 
+                          className="w-8 h-8 rounded-full border border-white/10 object-cover" 
+                          alt={player.name} 
+                          data-ai-hint={placeholderImages.playerPlaceholder.hint}
+                        />
                         <div className="truncate">
                           <p className="font-bold text-sm truncate">{player.name}</p>
                           <p className="text-[10px] text-white/40 font-bold">{teams.find(t => t.id === player.teamId)?.name}</p>

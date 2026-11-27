@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { Trophy, Target, TrendingUp, Users } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import placeholderImages from '@/app/lib/placeholder-images.json';
 
 export default function TeamDashboard() {
   const params = useParams();
@@ -97,7 +98,12 @@ export default function TeamDashboard() {
               whileHover={{ y: -5 }}
             >
               <Card className="glass-card border-none overflow-hidden group">
-                <img src={player.image} className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" alt="" />
+                <img 
+                  src={player.image} 
+                  className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" 
+                  alt={player.name} 
+                  data-ai-hint={placeholderImages.playerPlaceholder.hint}
+                />
                 <CardContent className="p-4 relative">
                   <div className={`absolute -top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-primary`}>
                     #{i + 1}
