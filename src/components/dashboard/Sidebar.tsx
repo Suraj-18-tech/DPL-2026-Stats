@@ -13,12 +13,11 @@ import {
   LayoutDashboard,
   Trophy,
   Users,
-  LineChart,
-  Target,
   Download,
   LogOut,
   ChevronDown,
   Home,
+  ShieldCheck
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -42,20 +41,16 @@ export function DashboardSidebar() {
   };
 
   const menuItems = [
-    { href: "/", icon: Home, label: "Home" },
-    { href: "/dashboard", icon: LayoutDashboard, label: "Overview" },
-    { href: "/dashboard/teams", icon: Users, label: "All Teams" },
-    { href: "/dashboard/stats/batting", icon: LineChart, label: "Batting Stats" },
-    { href: "/dashboard/stats/bowling", icon: Target, label: "Bowling Stats" },
-    { href: "/dashboard/leaderboards", icon: Trophy, label: "Leaderboards" },
+    { href: "/", icon: Home, label: "Live Site" },
+    { href: "/dashboard", icon: LayoutDashboard, label: "Admin Overview" },
     { href: "/dashboard/export", icon: Download, label: "Excel Export" },
   ];
 
   return (
-    <Sidebar className="border-r border-white/10">
+    <Sidebar className="border-r border-white/10 bg-black">
       <SidebarHeader className="p-4 border-b border-white/10">
         <Link href="/" className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center font-bold text-xl shadow-lg shadow-primary/20">C</div>
+          <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center font-bold text-xl shadow-lg shadow-primary/20 text-black">C</div>
           <span className="text-xl font-bold font-headline tracking-tight">CricketPRO</span>
         </Link>
       </SidebarHeader>
@@ -87,16 +82,16 @@ export function DashboardSidebar() {
                 </Avatar>
                 <div className="text-left flex-1">
                   <p className="font-medium text-sm">League Admin</p>
-                  <p className="text-xs text-muted-foreground">admin@cricpro.com</p>
+                  <p className="text-xs text-muted-foreground">admin@novatech.com</p>
                 </div>
                 <ChevronDown className="h-4 w-4 text-muted-foreground"/>
               </div>
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56 glass" align="end">
-            <DropdownMenuLabel>Account</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:text-destructive">
+          <DropdownMenuContent className="w-56 glass border-white/10 bg-black" align="end">
+            <DropdownMenuLabel className="text-white/60">Account</DropdownMenuLabel>
+            <DropdownMenuSeparator className="bg-white/10" />
+            <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:text-destructive focus:bg-destructive/10 cursor-pointer">
               <LogOut className="mr-2 h-4 w-4" />
               <span>Log out</span>
             </DropdownMenuItem>

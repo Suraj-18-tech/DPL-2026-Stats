@@ -10,17 +10,17 @@ This is the official statistics and tournament management platform for the DPL 2
 - **Excel Export Center**: Professional reporting engine for downloading complete league data workbooks.
 - **Premium UI**: High-impact design using a strictly Orange, Black, and White theme.
 
-## Getting Started
+## Deployment to GitHub
 
-To run the development server:
+To push your latest changes to the repository:
 
 ```bash
-npm run dev
+git add .
+git commit -m "Update cricket statistics and dashboard"
+git push origin main
 ```
 
-Open [http://localhost:9002](http://localhost:9002) with your browser to see the result.
-
-## GitHub Repository
+## Repository
 
 Remote: `https://github.com/Suraj-18-tech/DPL-2026-Stats.git`
 
