@@ -1,4 +1,3 @@
-
 import { Team, Player } from './types';
 import placeholderImages from '@/app/lib/placeholder-images.json';
 
@@ -15,48 +14,53 @@ export const teams: Team[] = [
 ];
 
 /**
- * This function handles player generation. 
- * If you want to add specific players manually, you can replace this logic
- * with a hardcoded array of Player objects.
+ * This function generates 13 players for each team with default values.
+ * To add real player data:
+ * 1. Change the names in the loops below.
+ * 2. Or, replace this function entirely with a hardcoded array of Player objects.
  */
 const generatePlayers = (): Player[] => {
   const allPlayers: Player[] = [];
   teams.forEach((team) => {
     for (let i = 1; i <= 13; i++) {
-      const isBatsman = i <= 6;
-      
       allPlayers.push({
         id: `${team.id}-p${i}`,
-        name: `${team.name} Player ${i}`, // EDIT THIS for custom names
+        // EDIT: Replace this with actual player name, e.g., "John Doe"
+        name: `${team.name} Player ${i}`, 
         teamId: team.id,
         image: placeholderImages.playerPlaceholder.url,
-        matches: 10,
-        // Batting Stats - EDIT THESE for custom performance
-        runs: isBatsman ? Math.floor(Math.random() * 400) + 200 : Math.floor(Math.random() * 150),
-        highestScore: Math.floor(Math.random() * 80) + 20,
-        ballsFaced: Math.floor(Math.random() * 300) + 100,
-        battingInnings: 10,
-        dismissals: Math.floor(Math.random() * 8) + 2,
-        fours: Math.floor(Math.random() * 40),
-        sixes: Math.floor(Math.random() * 20),
-        ducks: Math.floor(Math.random() * 2),
-        thirties: Math.floor(Math.random() * 5),
-        fifties: Math.floor(Math.random() * 4),
-        hundreds: Math.random() > 0.9 ? 1 : 0,
-        // Bowling Stats - EDIT THESE for custom performance
-        wickets: !isBatsman ? Math.floor(Math.random() * 15) + 5 : Math.floor(Math.random() * 3),
-        overs: !isBatsman ? Math.floor(Math.random() * 30) + 10 : 0,
-        runsConceded: !isBatsman ? Math.floor(Math.random() * 250) + 100 : 0,
-        bestBowling: `${Math.floor(Math.random() * 4)}/${Math.floor(Math.random() * 25)}`,
-        threeWickets: Math.floor(Math.random() * 3),
-        fiveWickets: Math.random() > 0.95 ? 1 : 0,
-        dotBalls: Math.floor(Math.random() * 100),
+        matches: 0,
+        
+        // --- BATTING STATS (SET MANUALLY) ---
+        runs: 0,
+        highestScore: 0,
+        ballsFaced: 0,
+        battingInnings: 0,
+        dismissals: 0,
+        fours: 0,
+        sixes: 0,
+        ducks: 0,
+        thirties: 0,
+        fifties: 0,
+        hundreds: 0,
+        
+        // --- BOWLING STATS (SET MANUALLY) ---
+        wickets: 0,
+        overs: 0,
+        runsConceded: 0,
+        bestBowling: '0/0',
+        threeWickets: 0,
+        fiveWickets: 0,
+        dotBalls: 0,
       });
     }
   });
   return allPlayers;
 };
 
+/**
+ * All league players are exported here.
+ */
 export const players: Player[] = generatePlayers();
 
 /**
