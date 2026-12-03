@@ -4,7 +4,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'NovaTech CricketPro',
+  title: 'DPL 2026 Stats',
   description: 'Premium Cricket Tournament Management and Statistics Platform.',
 };
 

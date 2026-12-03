@@ -34,7 +34,7 @@ export default function TeamDashboard() {
             {team.logo}
           </div>
           <div className="text-center md:text-left">
-            <h1 className="text-5xl md:text-6xl font-black font-headline mb-2">{team.name.toUpperCase()}</h1>
+            <h1 className="text-3xl md:text-5xl font-black font-headline mb-2">{team.name.toUpperCase()}</h1>
             <div className="flex flex-wrap justify-center md:justify-start gap-4 mt-4">
               <Badge className="bg-white/20 hover:bg-white/30 text-white border-none py-2 px-4 text-lg">
                 13 Players
@@ -51,26 +51,27 @@ export default function TeamDashboard() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card className="glass border-none">
           <CardContent className="p-6 flex items-center gap-4">
-            <div className="p-3 bg-orange-500/20 rounded-xl text-orange-500">
-              <TrendingUp className="w-8 h-8" />
+            <div className="p-3 bg-red-500/20 rounded-xl text-red-500">
+              <Target className="w-8 h-8" />
             </div>
             <div>
-              <p className="text-sm text-muted-foreground uppercase tracking-widest">Team Runs</p>
-              <p className="text-3xl font-bold font-headline">{team.totalRuns}</p>
+              <p className="text-sm text-muted-foreground uppercase tracking-widest">Total Matches Won</p>
+              <p className="text-3xl font-bold font-headline">{team.totalWickets}</p>
             </div>
           </CardContent>
         </Card>
         <Card className="glass border-none">
           <CardContent className="p-6 flex items-center gap-4">
-            <div className="p-3 bg-red-500/20 rounded-xl text-red-500">
-              <Target className="w-8 h-8" />
+            <div className="p-3 bg-orange-500/20 rounded-xl text-orange-500">
+              <TrendingUp className="w-8 h-8" />
             </div>
             <div>
-              <p className="text-sm text-muted-foreground uppercase tracking-widest">Team Wickets</p>
-              <p className="text-3xl font-bold font-headline">{team.totalWickets}</p>
+              <p className="text-sm text-muted-foreground uppercase tracking-widest">Highest Score</p>
+              <p className="text-3xl font-bold font-headline">{team.totalRuns}</p>
             </div>
           </CardContent>
         </Card>
+        
         <Card className="glass border-none">
           <CardContent className="p-6 flex items-center gap-4">
             <div className="p-3 bg-purple-500/20 rounded-xl text-purple-500">
@@ -78,7 +79,7 @@ export default function TeamDashboard() {
             </div>
             <div>
               <p className="text-sm text-muted-foreground uppercase tracking-widest">Win Rate</p>
-              <p className="text-3xl font-bold font-headline">60%</p>
+              <p className="text-3xl font-bold font-headline">{team.teamwin}%</p>
             </div>
           </CardContent>
         </Card>

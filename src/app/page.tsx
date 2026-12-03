@@ -20,46 +20,82 @@ export default function LandingPage() {
   const exportToExcel = (type: 'all' | 'batting' | 'bowling') => {
     setIsExporting(true);
     setTimeout(() => {
-      let battingData: any[] = [];
-      let bowlingData: any[] = [];
-
-      players.forEach(p => {
-        const stats = calculateStats(p);
-        const teamName = teams.find(t => t.id === p.teamId)?.name;
-
-        battingData.push({
-          'Player Name': p.name,
-          'Team': teamName,
-          'Matches': p.matches,
-          'Runs': p.runs,
-          'Average': stats.battingAverage,
-          'SR': stats.strikeRate,
-          '4s': p.fours,
-          '6s': p.sixes
-        });
-
-        bowlingData.push({
-          'Player Name': p.name,
-          'Team': teamName,
-          'Wickets': p.wickets,
-          'Economy': stats.economy,
-          'Best': p.bestBowling
-        });
-      });
-
       const wb = XLSX.utils.book_new();
-      if (type === 'all' || type === 'batting') {
+
+      if (type === 'all') {
+        const combinedData = players.map(p => {
+          const stats = calculateStats(p);
+          const teamName = teams.find(t => t.id === p.teamId)?.name;
+          return {
+            'Player Name': p.name,
+            'Team': teamName,
+            'Matches': p.matches,
+            // Batting
+            'Batting Innings': p.battingInnings,
+            'Runs Scored': p.runs,
+            'Balls Faced': p.ballsFaced,
+            'Highest Score': p.highestScore,
+            'Batting Avg': stats.battingAverage,
+            'Batting SR': stats.strikeRate,
+            '4s': p.fours,
+            '6s': p.sixes,
+            '30s': p.thirties,
+            '50s': p.fifties,
+            '100s': p.hundreds,
+            'Ducks': p.ducks,
+            // Bowling
+            'Wickets': p.wickets,
+            'Overs Bowled': p.overs,
+            'Runs Conceded': p.runsConceded,
+            'Economy': stats.economy,
+            'Best Bowling': p.bestBowling,
+            '3w Hauls': p.threeWickets,
+            '5w Hauls': p.fiveWickets,
+            'Dot Balls': p.dotBalls
+          };
+        });
+        const ws = XLSX.utils.json_to_sheet(combinedData);
+        XLSX.utils.book_append_sheet(wb, ws, "Full Tournament Data");
+      } else if (type === 'batting') {
+        const battingData = players.map(p => {
+          const stats = calculateStats(p);
+          return {
+            'Player Name': p.name,
+            'Team': teams.find(t => t.id === p.teamId)?.name,
+            'Matches': p.matches,
+            'Innings': p.battingInnings,
+            'Runs': p.runs,
+            'Average': stats.battingAverage,
+            'SR': stats.strikeRate,
+            '4s': p.fours,
+            '6s': p.sixes,
+            'Highest Score': p.highestScore
+          };
+        });
         const ws = XLSX.utils.json_to_sheet(battingData);
-        XLSX.utils.book_append_sheet(wb, ws, "Batting Statistics");
-      }
-      if (type === 'all' || type === 'bowling') {
+        XLSX.utils.book_append_sheet(wb, ws, "Batting Stats");
+      } else if (type === 'bowling') {
+        const bowlingData = players.map(p => {
+          const stats = calculateStats(p);
+          return {
+            'Player Name': p.name,
+            'Team': teams.find(t => t.id === p.teamId)?.name,
+            'Matches': p.matches,
+            'Wickets': p.wickets,
+            'Economy': stats.economy,
+            'Best': p.bestBowling,
+            'Dots': p.dotBalls
+          };
+        });
         const ws = XLSX.utils.json_to_sheet(bowlingData);
-        XLSX.utils.book_append_sheet(wb, ws, "Bowling Statistics");
+        XLSX.utils.book_append_sheet(wb, ws, "Bowling Stats");
       }
-      XLSX.writeFile(wb, `NovaTech_Cricket_Stats_${type}.xlsx`);
+
+      XLSX.writeFile(wb, `DPL_2026_Stats_${type}.xlsx`);
       setIsExporting(false);
     }, 1000);
   };
+
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -82,8 +118,8 @@ export default function LandingPage() {
             transition={{ duration: 0.8 }}
           >
             <h1 className="flex flex-col items-center gap-2 font-black font-headline mb-8 tracking-tighter italic uppercase">
-              <span className="text-xl md:text-3xl text-white/70 tracking-widest font-bold">NOVATECH</span>
-              <span className="text-6xl md:text-9xl text-primary orange-glow leading-none">CRICKET PRO</span>
+              <span className="text-xl md:text-3xl text-white/70  font-bold">कै. अरुण होनमाने (बंडा) यांच्या स्मरणार्थ, जय शिवाजी मित्र मंडळ आयोजित</span>
+              <span className="text-6xl md:text-9xl text-primary orange-glow leading-none">DPL 2026</span>
             </h1>
             <p className="text-lg md:text-xl text-white/80 max-w-3xl mx-auto mb-12 font-medium">
               Advanced tournament management and high-performance statistics engine for professional cricket leagues.
@@ -119,7 +155,7 @@ export default function LandingPage() {
                     </div>
                     <div className="relative z-10">
                       <div className="text-5xl mb-4 group-hover:scale-110 transition-transform">{team.logo}</div>
-                      <h3 className="text-3xl font-black font-headline mb-6 group-hover:text-black transition-colors">{team.name.toUpperCase()}</h3>
+                      <h3 className="text-2xl font-black font-headline mb-6 group-hover:text-black transition-colors">{team.name.toUpperCase()}</h3>
                       <div className="bg-black/40 p-4 rounded border border-white/5 group-hover:border-black/20 text-center">
                         <p className="text-[10px] text-white/40 uppercase font-black group-hover:text-black/60 mb-1">Final Status</p>
                         <p className="text-xl font-black group-hover:text-black uppercase tracking-tighter">{team.rank}</p>
@@ -168,8 +204,8 @@ export default function LandingPage() {
                             data-ai-hint={placeholderImages.playerPlaceholder.hint}
                           />
                           <div className="truncate">
-                            <p className="font-bold text-sm truncate group-hover:text-primary transition-colors">{player.name}</p>
-                            <p className="text-[10px] text-white/40 font-bold">{teams.find(t => t.id === player.teamId)?.name}</p>
+                            <p className="font-bold text-l truncate group-hover:text-primary transition-colors">{player.name}</p>
+                            <p className="text-[12px] text-white/40 font-bold">{teams.find(t => t.id === player.teamId)?.name}</p>
                           </div>
                         </div>
                         <div className="col-span-3 text-right font-black">{player.runs}</div>
@@ -207,8 +243,8 @@ export default function LandingPage() {
                             data-ai-hint={placeholderImages.playerPlaceholder.hint}
                           />
                           <div className="truncate">
-                            <p className="font-bold text-sm truncate group-hover:text-primary transition-colors">{player.name}</p>
-                            <p className="text-[10px] text-white/40 font-bold">{teams.find(t => t.id === player.teamId)?.name}</p>
+                            <p className="font-bold text-l truncate group-hover:text-primary transition-colors">{player.name}</p>
+                            <p className="text-[12px] text-white/40 font-bold">{teams.find(t => t.id === player.teamId)?.name}</p>
                           </div>
                         </div>
                         <div className="col-span-3 text-right font-black">{player.wickets}</div>
@@ -231,7 +267,7 @@ export default function LandingPage() {
           </div>
           <CardHeader className="text-center">
             <h2 className="text-4xl font-black font-headline italic tracking-tighter">ANALYTICS EXPORT CENTER</h2>
-            <CardDescription className="text-white/60">Generate professional league reports in Excel format instantly.</CardDescription>
+            <CardDescription className="text-white/60">Generate professional league reports with all data fields instantly.</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col items-center justify-center py-12 gap-8 relative z-10">
             <div className="flex flex-wrap justify-center gap-4">
@@ -242,7 +278,7 @@ export default function LandingPage() {
                 className="bg-primary text-black hover:bg-white font-black px-10 orange-glow"
               >
                 {isExporting ? <Loader2 className="animate-spin mr-2" /> : <Download className="mr-2" />}
-                DOWNLOAD COMPLETE DATABASE
+                DOWNLOAD FULL DATABASE
               </Button>
               <Button 
                 variant="outline" 
@@ -251,7 +287,7 @@ export default function LandingPage() {
                 disabled={isExporting}
                 className="border-white/20 hover:border-primary font-bold"
               >
-                BATTING STATS ONLY
+                BATTING DATA ONLY
               </Button>
               <Button 
                 variant="outline" 
@@ -260,7 +296,7 @@ export default function LandingPage() {
                 disabled={isExporting}
                 className="border-white/20 hover:border-primary font-bold"
               >
-                BOWLING STATS ONLY
+                BOWLING DATA ONLY
               </Button>
             </div>
           </CardContent>
@@ -268,7 +304,7 @@ export default function LandingPage() {
       </section>
 
       <footer className="py-12 border-t border-white/10 text-center text-white/40 text-sm font-black tracking-widest uppercase">
-        <p>&copy; 2024 NOVATECH PRO CRICKET LEAGUE. ALL RIGHTS RESERVED.</p>
+        <p>&copy; DPL 2026. ALL RIGHTS RESERVED.</p>
       </footer>
     </div>
   );

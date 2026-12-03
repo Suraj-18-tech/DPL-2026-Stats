@@ -7,5 +7,29 @@
   "stadiumHero": {
     "url": "https://picsum.photos/seed/cricket-stadium-night/1920/1080",
     "hint": "cricket stadium"
+  },
+  "playerAlpha": {
+    "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL97ZVSo04vdT1n0y7eUl403mbeaqRfojY5blziml9tw&s=10",
+    "hint": "cricket player"
+  },
+  "playerBravo": {
+    "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFr704RIRXpd3YP59Yu5fzlLNh2U9yD6c9_gY_3k8_5g&s=10",
+    "hint": "cricket player"
+  },
+  "playerCharlie": {
+    "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmQ9tgWQUy5Eeh3mr2TVebtgiYp4NjH7k16dwG1zyvjQ&s=10",
+    "hint": "cricket player"
+  },
+  "playerDelta": {
+    "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMb9AiN3ukxRFgSnFTUh4rP9KgULzbFGpxuTBtFVg5Gw&s=10",
+    "hint": "cricket player"
+  },
+  "playerEcho": {
+    "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkaXb12ELbTM3xXoWI521LLfOuLT3ujCZmbRRJADt6ew&s=10",
+    "hint": "cricket player"
+  },
+  "playerFoxtrot": {
+    "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF4vbnJ_BEIg0Bwj1evBtKnDFMhJQeFRTZXfH9_mAqmg&s=10",
+    "hint": "cricket player"
   }
 }
