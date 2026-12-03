@@ -9,6 +9,7 @@ export type Team = {
   totalRuns: number;
   totalWickets: number;
   rank: string;
+  teamwin: number;
 };
 
 export type Player = {
